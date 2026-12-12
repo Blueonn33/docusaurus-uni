@@ -179,16 +179,111 @@ src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20190710102234/downl
 - **Запазете съотношенията на страните** - Избягвайте разтягането на изображенията, за да запазите визуалното качество.
 - **Спазвайте авторските права** - Използвайте само изображения, които притежавате или за които имате разрешение да ги използвате.
 
-:::note
-Импортиране на шрифтове
+---
+
+## Импортиране на шрифтове
+
+Изборът на подходящ шрифт оказва огромно влияние върху това как читателите възприемат един уебсайт.
+
+Важно е да изберете шрифт, който се чете лесно. Също така е от значение да подберете подходящ цвят и размер за шрифта. **[[2]](http://w3schools.com/css/css_font.asp)**
+
+### font-family
+
+CSS свойството `font-family` определя шрифта за даден елемент.
+
+:::info
+Свойството `font-family` трябва да съдържа няколко имена на шрифтове като система за „резервни варианти“ (fallback). Ако браузърът не поддържа първия шрифт, той изпробва следващия. Имената на шрифтовете трябва да бъдат разделени със запетаи.
 :::
 
+Винаги започвайте с шрифта, който предпочитате, и винаги завършвайте с общо семейство шрифтове (generic family) – така, ако никой от другите шрифтове не е наличен, браузърът ще може да избере подобен шрифт от това общо семейство.
+
 :::note
-Семантика на HTML таговете
+Ако името на шрифта се състои от повече от една дума, то трябва да бъде поставено в кавички, например: "Times New Roman".
 :::
+
+<HtmlPlayground code={`
+<style>
+        .p1 { font-family: "Times New Roman", Times, serif; }
+        .p2 { font-family: Arial, Helvetica, sans-serif; }
+        .p3 { font-family: "Lucida Console", "Courier New", monospace; }
+</style>
+
+<p class="p1">Използване на Times New Roman</p>
+<p class="p2">Използване на Arial</p>
+<p class="p3">Използване на Lucida Console</p>
+`} />
+
+### Семейства шрифтове
+
+В CSS съществуват пет общи семейства шрифтове:
+
+- **Serif** – Имат малки щрихи в краищата на всяка буква. Те създават усещане за официалност и елегантност.
+- **Sans-serif** – Имат изчистени линии (без допълнителни малки щрихи). Те придават модерен и минималистичен вид.
+- **Monospace** – При тях всички букви имат еднаква, фиксирана ширина. Те създават усещане за механичност.
+- **Cursive** – Имитират човешки почерк.
+- **Fantasy** – Това са декоративни или игриви шрифтове.
+
+Всички конкретни наименования на шрифтове спадат към едно от тези общи семейства.
+
+### Разликата между Sans-serif и serif
+
+<img
+  src="https://www.w3schools.com/css/serif.gif"
+  alt="sans-serif vs serif"
+  width={700}
+  style={{ border: "1px solid #461364" }}
+/>
+
+### Представители за всяко семейство
+
+<img src="/img/web-design/text-fonts.png" alt="font families"/>
+
+### Google fonts
+
+Ако не искате да използвате някой от стандартните шрифтове в HTML, можете да използвате Google Fonts. Google Fonts са безплатни за ползване и предлагат избор от над 1000 шрифта. **[[3]](https://www.w3schools.com/css/css_font_google.asp)**
+
+Добавянето на Google fonts става чрез прилагане на специална връзка в секцията `<head>` и след това желаните шрифтове се указват в CSS.
+
+```html
+<head>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
+        <style>
+                body {
+                        font-family: "Sofia", sans-serif;
+                }
+        </style>
+</head>
+```
+
+### Използване на няколко шрифта
+
+За да използвате няколко шрифта от Google, просто разделете имената на шрифтовете с вертикална черта (|), ето така:
+
+```html
+<head>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Audiowide|Sofia|Trirong">
+        <style>
+                h1.a {font-family: "Audiowide", sans-serif;}
+                h1.b {font-family: "Sofia", sans-serif;}
+                h1.c {font-family: "Trirong", serif;}
+        </style>
+</head>
+```
+
+:::warning
+Заявките за множество шрифтове забавят уебстраниците.
+:::
+
+---
+
+## Семантика на HTML таговете
+
+
 
 ---
 
 ## Използвана литература
 
 - ### [GeeksForGeeks - HTML images](https://www.geeksforgeeks.org/html/html-images/)
+- ### [W3Schools - CSS fonts](w3schools.com/css/css_font.asp)
+- ### [W3Schools - Google fonts](https://www.w3schools.com/css/css_font_google.asp)
