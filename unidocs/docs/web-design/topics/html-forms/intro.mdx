@@ -126,6 +126,31 @@ HTML елементът `<input>` е най-използваният елеме�
 Не натискай бутона "Изпрати" ☺️
 :::
 
+### reset бутон
+
+Елементът `<input type="reset">` дефинира бутон, който изчиства въведените стойности във формата.
+
+:::note
+Въведи текст в полетата и натисни бутона "Нулирай"
+:::
+
+---
+<HtmlPlayground code={`
+<form action="/action_page.php">
+    <label for="fname">Първо име:</label><br>
+    <input type="text" id="fname" name="fname"><br>
+    <label for="lname">Фамилия:</label><br>
+    <input type="text" id="lname" name="lname"><br><br>
+    <input type="submit" value="Изпрати">
+    <input type="reset" value="Нулирай">
+</form>
+`} />
+---
+
+:::warning
+Не натискай бутона "Изпрати" ☺️
+:::
+
 ### Атрибутът name
 
 Всяко поле за въвеждане трябва да има атрибут `name`. Ако атрибутът `name` липсва, стойността на полето за въвеждане изобщо няма да бъде изпратена.
